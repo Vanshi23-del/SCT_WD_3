@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <div class="header">
+                <h1>🎯 Quiz Master</h1>
+                <p>Test Your Knowledge</p>
+            </div>
+            <div class="content">
+                <h2>Welcome to Quiz Master!</h2>
+                <p class="start-description">
+                    Challenge yourself with a variety of questions including multiple choice, multi-select, and fill-in-the-blank questions. 
+                    Answer correctly to boost your score and see how well you know!
+                </p>
+                <div class="quiz-info">
+                    <div class="info-card">
+                        <div class="info-card-number" id="totalQuestionsDisplay">8</div>
+                        <div class="info-card-label">Questions</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-number">3</div>
+                        <div class="info-card-label">Question Types</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-number">∞</div>
+                        <div class="info-card-label">Attempts</div>
+                    </div>
+                </div>
+                <button class="button button-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen" id="quizScreen">
+            <div class="header">
+                <h1>🎯 Quiz Master</h1>
+                <p id="quizProgressText">Question 1 of 8</p>
+            </div>
+            <div class="content">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span>Progress</span>
+                        <span id="progressPercentage">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="question-container" id="questionContainer"></div>
+
+                <button class="button button-primary" onclick="submitAnswer()" id="submitBtn">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="header">
+                <h1>🎯 Quiz Master</h1>
+                <p>Quiz Complete!</p>
+            </div>
+            <div class="content">
+                <div class="results-header">
+                    <div class="score-circle" id="scoreCircle">0</div>
+                    <div class="score-text">Your Score</div>
+                    <div class="performance-message" id="performanceMessage"></div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" id="correctCount">0</div>
+                        <div class="stat-label">Correct Answers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="incorrectCount">0</div>
+                        <div class="stat-label">Incorrect Answers</div>
+                    </div>
+                </div>
+
+                <div class="answers-review" id="answersReview"></div>
+
+                <div class="button-group">
+                    <button class="button button-secondary" onclick="restartQuiz()">Restart Quiz</button>
+                    <button class="button button-primary" onclick="newQuiz()">New Quiz</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
